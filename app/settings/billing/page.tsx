@@ -1,0 +1,2 @@
+import SubscriptionPanel from "@/app/components/SubscriptionPanel";
+export default function BillingPage() { return <main className="min-h-screen bg-[#050816] px-4 py-12 text-slate-100 sm:px-8"><section className="mx-auto max-w-4xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-blue-400">Settings</p><h1 className="mt-2 text-4xl font-bold tracking-tight text-white">Billing</h1><p className="mt-3 text-sm text-slate-400">Your membership status and billing controls.</p><div className="mt-8"><SubscriptionPanel billing /></div></section></main>; }
