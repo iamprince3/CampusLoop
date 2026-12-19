@@ -1,4 +1,11 @@
 # CampusLoop
+
+![CampusLoop workflow schematic, not a UI screenshot](docs/portfolio-architecture.svg)
+
+[Engineering case study](docs/PORTFOLIO-CASE-STUDY.md) · [Local instructions](#run-locally)
+
+This is a source snapshot, not a production release. A previous production build reported a nullable description type error in the event editor. No payment, data, account, or registration flows were run for this docs update.
+
 **A campus community platform prototype by Prince Kumar.**
 
 CampusLoop brings campus events, opportunities, student profiles and project discovery into one workspace. This repository is a private source snapshot, not a deployed or university-endorsed service.
