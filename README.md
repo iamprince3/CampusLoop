@@ -1,41 +1,65 @@
 # CampusLoop
 
-![CampusLoop workflow schematic, not a UI screenshot](docs/portfolio-architecture.svg)
+A campus community platform prototype by **Prince Kumar** (B.Tech Electrical Engineering, Sandip University, Nashik). CampusLoop connects event discovery, opportunities, student projects, profiles and a separate event administration workspace.
 
-[Engineering case study](docs/PORTFOLIO-CASE-STUDY.md) · [Local instructions](#run-locally)
+![CampusLoop workflow schematic, not a runtime screenshot](docs/portfolio-architecture.svg)
 
-This is a source snapshot, not a production release. A previous production build reported a nullable description type error in the event editor. No payment, data, account, or registration flows were run for this docs update.
+[Engineering case study](docs/PORTFOLIO-CASE-STUDY.md) | [Verification record](docs/VERIFICATION.md) | [Local setup](#run-locally)
 
-**A campus community platform prototype by Prince Kumar.**
-
-CampusLoop brings campus events, opportunities, student profiles and project discovery into one workspace. This repository is a private source snapshot, not a deployed or university-endorsed service.
-
-## What is included
+## Scope and engineering status
 
 | Area | Implementation |
 | --- | --- |
 | Student experience | Landing page, dashboard, profiles, opportunities and projects |
-| Events | Event browse and registration flows, plus an admin editing interface |
-| Integrations | Supabase authentication/data, optional AI helpers and opt-in billing routes |
-| Data setup | Schema scripts in [supabase/](supabase/); no production data or admin assignment scripts |
+| Events | Event browsing, registration flows and admin editing |
+| Integration boundaries | Supabase authentication/data, optional Cloudflare AI helpers and opt-in Razorpay billing routes |
+| Data setup | SQL schemas and a sample event in [supabase/](supabase/); no production data or admin assignment records |
+
+This is a development prototype, not a deployed or university-endorsed service. The earlier nullable event description type error was corrected without modifying runtime behavior. TypeScript static verification passed after the correction. No production build, service deployment, authentication, data registration, external AI call or payment was run in this publication pass.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  User[Browser] --> UI[Next.js student and admin pages]
+  UI --> API[Next.js API routes]
+  UI --> Auth[Supabase sandbox auth]
+  API --> DB[Supabase sandbox schema]
+  API -. optional .-> AI[Cloudflare AI]
+  API -. disabled by default .-> Pay[Razorpay test integration]
+```
 
 ## Run locally
 
-Requires Node.js and npm.
+The preserved lockfile was restored with Node.js 24.20.0 and npm 11.19.0 using offline package cache (368 packages). These are the actual tested versions, not a guarantee of compatibility with every version.
 
 ```powershell
+git clone https://github.com/iamprince3/CampusLoop.git
+Set-Location CampusLoop
 npm ci
 Copy-Item .env.example .env.local
+# Provide only your isolated sandbox values in .env.local before starting.
 npm run dev
 ```
 
-Open http://localhost:3000. To test authentication and data in a sandbox, configure the appropriate Supabase values in the local environment and review the SQL scripts before applying them to your test database. Never commit the local environment file. Leave payments disabled unless using an isolated test setup. Cloudflare and billing credentials are optional for basic UI browsing and are not supplied.
+Open http://localhost:3000. The Supabase client requires sandbox URL and anon key to initialize; server-admin routes require the corresponding sandbox server-side key. Review the supplied SQL scripts and apply only to a disposable test database. Never copy real user records or production credentials. Keep `PAYMENTS_ENABLED=false` in development; Cloudflare and Razorpay integrations require separately configured sandbox credentials and are not exercised. Do not use production endpoints or public registrations without a full authorization/security review.
+
+Static verification from the repository root:
+
+```powershell
+.\node_modules\.bin\tsc.cmd --noEmit --incremental false
+```
 
 ## Source map
 
-- [app/](app/) - Next.js routes, components and API handlers
-- [lib/](lib/) - Supabase clients and subscription helpers
-- [supabase/](supabase/) - schema and database logic
-- [public/](public/) - static assets
+- [app/](app/) – Next.js routes, components, and API handlers.
+- [lib/](lib/) – sandbox client and subscription helpers.
+- [supabase/](supabase/) – schema and database logic.
+- [public/](public/) – standard framework static assets.
+- [RESTORE_LATEST_LOCAL.md](RESTORE_LATEST_LOCAL.md) – preserved historical development backup note.
 
-No database exports, real accounts, machine-local config, old Git history, credentials or generated build files are included.
+The earlier private restore branch remains preserved. The public main branch includes the latest audited snapshot plus a narrow type-compatibility fix and documentation. No database exports, real accounts, machine-local configuration, credential values, or generated build outputs are included.
+
+## License
+
+Original authored application logic and project documentation are licensed under [MIT](LICENSE). Third-party dependencies, framework-origin artwork, logos and trademarks retain their own rights; see [NOTICE.md](NOTICE.md).

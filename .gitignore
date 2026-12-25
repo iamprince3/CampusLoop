@@ -10,3 +10,8 @@ next-env.d.ts
 .vercel/
 *.sqlite*
 *.db
+*.pem
+*.key
+*.pfx
+*.p12
+*.bak

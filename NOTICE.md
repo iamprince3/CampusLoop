@@ -1,0 +1,3 @@
+# License scope and third-party materials
+
+MIT applies to Prince Kumar's original application logic and authored project documentation in this repository. Framework starter assets include familiar Next.js/Vercel marks and generic icons; these are not claimed as original artwork and their respective rights remain with the respective owners. Dependencies remain covered by their own licenses as identified by the dependency packages. No third-party services, credentials, datasets, deployment rights or trademarks are sublicensed. CampusLoop is an independent educational prototype, not an official university service.
