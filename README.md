@@ -74,3 +74,10 @@ Original authored application logic and project documentation are licensed under
 - [Supplementary file checksums](Documentation/Industrial_SOP/SHA256SUMS.txt)
 
 These materials document the original public source, its recorded checks and known limitations. No fresh execution or production deployment is claimed.
+
+## Professional engineering documentation
+
+- [Technical report (PDF)](docs/Professional_Report.pdf) — 7 pages, project architecture, process flow, demonstrated scope and validation boundaries.
+- [Professional presentation (PowerPoint)](docs/Professional_Presentation.pptx) — 8 editable slides with standard fade transitions.
+
+Source and static compiler evidence only; no fabricated runtime screenshot or production deployment.
