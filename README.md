@@ -63,3 +63,14 @@ The earlier private restore branch remains preserved. The public main branch inc
 ## License
 
 Original authored application logic and project documentation are licensed under [MIT](LICENSE). Third-party dependencies, framework-origin artwork, logos and trademarks retain their own rights; see [NOTICE.md](NOTICE.md).
+
+
+## Technical documentation and presentation
+
+- [Technical report and migration SOP (PDF)](Documentation/Industrial_SOP/CampusLoop_Technical_Report_and_SOP.pdf)
+- [Editable report (DOCX)](Documentation/Industrial_SOP/CampusLoop_Technical_Report_and_SOP.docx)
+- [Markdown technical SOP](Documentation/Industrial_SOP/CampusLoop_README_SOP.md)
+- [Engineering presentation (PPTX)](Documentation/Industrial_SOP/CampusLoop_Engineering_Presentation.pptx)
+- [Supplementary file checksums](Documentation/Industrial_SOP/SHA256SUMS.txt)
+
+These materials document the original public source, its recorded checks and known limitations. No fresh execution or production deployment is claimed.
