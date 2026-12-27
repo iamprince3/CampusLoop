@@ -6,6 +6,14 @@ A campus community platform prototype by **Prince Kumar** (B.Tech Electrical Eng
 
 [Engineering case study](docs/PORTFOLIO-CASE-STUDY.md) | [Verification record](docs/VERIFICATION.md) | [Local setup](#run-locally)
 
+## Actual public-source landing captures (27 December 2026)
+
+| Desktop, 1440 × 1000 | Mobile, 390 × 844 |
+| --- | --- |
+| ![Actual local desktop landing screen](docs/showcase/screenshots/public-landing-desktop.png) | ![Actual local responsive landing screen](docs/showcase/screenshots/public-landing-mobile.png) |
+
+Genuine Chromium captures from the unchanged public source at commit `9eeef033195e9de946845544cb6bd190e7b884cb`. Node.js 24.24.0 and npm 11.21.3 restored the lockfile (369 packages, lifecycle scripts disabled). Next.js local development served the landing route with HTTP 200 on both viewports; mobile menu open/close passed. No page errors, failed requests, HTTP errors, or external browser requests were observed in this limited run. Supabase, Cloudflare and Razorpay credentials were unset; payments were disabled. The landing content includes prototype marketing copy; this is not proof of authentication, billing, student account creation, database access, pricing, production deployment or full app operation. [Capture manifest](docs/showcase/screenshots/runtime-capture.json).
+
 ## Scope and engineering status
 
 | Area | Implementation |
@@ -80,4 +88,4 @@ These materials document the original public source, its recorded checks and kno
 - [Technical report (PDF)](docs/Professional_Report.pdf) — 7 pages, project architecture, process flow, demonstrated scope and validation boundaries.
 - [Professional presentation (PowerPoint)](docs/Professional_Presentation.pptx) — 8 editable slides with standard fade transitions.
 
-Source and static compiler evidence only; no fabricated runtime screenshot or production deployment.
+The earlier professional documents contain source and static compiler evidence; the limited actual public landing screenshots above supplement that historical scope. No production deployment is claimed.

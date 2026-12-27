@@ -1,0 +1,45 @@
+{
+  "source_commit": "9eeef033195e9de946845544cb6bd190e7b884cb",
+  "scope": "Local public-source landing page only; development server; no private data, no auth/deployment/payments verified.",
+  "environment": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "dependencies": 369,
+    "installed_with_lifecycle_scripts": false
+  },
+  "captured_on": "2026-12-27",
+  "screenshots": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "status": 200,
+      "title": "CampusLoop | Your student workspace",
+      "page_errors": [],
+      "blocked_external_hosts": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "mobile_nav_open_close_verified": false,
+      "file": "public-landing-desktop.png",
+      "bytes": 127674,
+      "sha256": "0e895de798065eb0f0933f53407c6989026f7fc4bfe22cfd7e2b5ef7337af6a2"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status": 200,
+      "title": "CampusLoop | Your student workspace",
+      "page_errors": [],
+      "blocked_external_hosts": [],
+      "failed_requests": [],
+      "http_errors": [],
+      "mobile_nav_open_close_verified": true,
+      "file": "public-landing-mobile.png",
+      "bytes": 69587,
+      "sha256": "07b82e8c7d327ae79f57c33da637bad6c407068ff53ec3215aea24fcf1a8535a"
+    }
+  ]
+}
