@@ -49,7 +49,7 @@ const BRANCH_ALIASES: Record<string, string> = {
 
 function normalizeBranch(branch: string): string {
   const lower = branch.toLowerCase().trim();
-  return BRANCH_ALIASES[lower] || branch;
+  return (BRANCH_ALIASES[lower] || lower).toLowerCase().trim();
 }
 
 // Simple rule-based opportunity matching engine
@@ -64,23 +64,25 @@ export function matchOpportunity(
   const reasons: string[] = [];
   const normalizedBranch = normalizeBranch(studentBranch);
 
-  // 1. Branch match
-  if (opp.eligibility.branches && studentBranch) {
-    if (opp.eligibility.branches.includes(normalizedBranch)) {
-      score += 30;
-      reasons.push(`Matches your branch: ${studentBranch}`);
-    } else {
-      // If branch doesn't match and branch filter exists, we can still show it but it's a weak match
+  // 1. Treat explicit branch and year eligibility as hard gates.
+  const branches = opp.eligibility.branches?.filter((branch) => branch.trim()) || [];
+  if (branches.length) {
+    if (!normalizedBranch || !branches.some((branch) => normalizeBranch(branch) === normalizedBranch)) {
       return { matched: false, score: 0, reasons: [] };
     }
+    score += 30;
+    reasons.push(`Matches your branch: ${studentBranch}`);
   }
 
-  // 2. Year match
-  if (opp.eligibility.years && studentYear) {
-    if (opp.eligibility.years.includes(studentYear)) {
-      score += 20;
-      reasons.push(`Matches your year of study: ${studentYear}`);
+  // 2. Do not recommend a listing if the required study year is unknown or mismatched.
+  const years = opp.eligibility.years?.map((year) => year.trim().toLowerCase()).filter(Boolean) || [];
+  const normalizedYear = studentYear.trim().toLowerCase();
+  if (years.length) {
+    if (!normalizedYear || !years.includes(normalizedYear)) {
+      return { matched: false, score: 0, reasons: [] };
     }
+    score += 20;
+    reasons.push(`Matches your year of study: ${studentYear}`);
   }
 
   // 3. Skills match
