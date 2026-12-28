@@ -89,3 +89,11 @@ These materials document the original public source, its recorded checks and kno
 - [Professional presentation (PowerPoint)](docs/Professional_Presentation.pptx) — 8 editable slides with standard fade transitions.
 
 The earlier professional documents contain source and static compiler evidence; the limited actual public landing screenshots above supplement that historical scope. No production deployment is claimed.
+
+
+## Reproduction reference index
+
+Node lock and env example; data/auth environment needed; no public production claims.
+
+- Dependency/installation manifest: [package-lock.json](https://github.com/iamprince3/CampusLoop/blob/3c3bcac36e8001cff910bd242ba9673c4cfb066b/package-lock.json)
+- Dependency/installation manifest: [package.json](https://github.com/iamprince3/CampusLoop/blob/3c3bcac36e8001cff910bd242ba9673c4cfb066b/package.json)
